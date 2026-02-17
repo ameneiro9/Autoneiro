@@ -9,6 +9,7 @@ import com.tfg.coches.vehicle.infrastructure.persistence.repository.VehicleJpaRe
 import com.tfg.coches.vehicle.infrastructure.persistence.specification.VehicleFilter;
 import com.tfg.coches.vehicle.infrastructure.persistence.specification.VehicleSpecification;
 import com.tfg.coches.vehicle.infrastructure.request.VehicleUpdateRequest;
+import jakarta.transaction.Transactional;
 import lombok.AllArgsConstructor;
 import lombok.NoArgsConstructor;
 import org.springframework.stereotype.Component;
@@ -24,6 +25,7 @@ public class VehicleRepositoryImpl implements VehicleRepository {
     private final VehicleMapper vehicleMapper;
 
     @Override
+    @Transactional
     public Vehicle save(Vehicle vehicle) {
         //Llamamos al archivo validador creado para validar
         VehicleValidator.validateSave(vehicle);
@@ -36,11 +38,13 @@ public class VehicleRepositoryImpl implements VehicleRepository {
         if (vehicleJpaRepository.findByLicensePlate(vehicle.getLicensePlate()).isPresent()) {
             throw new IllegalArgumentException("License plate already exists");
         }
-
+        //Asignamos al estado reserved false
+        vehicle.setReserved(false);
         return vehicleMapper.toDomain(vehicleJpaRepository.save(vehicleMapper.toEntity(vehicle)));
     }
 
     @Override
+    @Transactional
     public Vehicle update(Integer id, VehicleUpdateRequest request) {
         //Validamos los datos
         VehicleValidator.validateUpdate(request);
@@ -77,6 +81,7 @@ public class VehicleRepositoryImpl implements VehicleRepository {
     }
 
     @Override
+    @Transactional
     public Vehicle reserve(Integer id) {
 
         VehicleEntity reserveVehicle = vehicleJpaRepository.findById(id)
@@ -93,6 +98,16 @@ public class VehicleRepositoryImpl implements VehicleRepository {
     }
 
     @Override
+    public List<String> findAllBrands() {
+        return vehicleJpaRepository.findAllBrands();
+    }
+
+    @Override
+    public List<String> findAllModelsByBrands(List<String> brands) {
+        return vehicleJpaRepository.findAllModelsByBrands(brands);
+    }
+
+    @Override
     public List<Vehicle> findAll(VehicleFilter filter) {
 
         //Si queremos mostrar todos los vehiculos le damos un filtro vacio
@@ -105,6 +120,7 @@ public class VehicleRepositoryImpl implements VehicleRepository {
 
 
     @Override
+    @Transactional
     public void deleteById(Integer id) {
         vehicleJpaRepository.deleteById(id);
     }

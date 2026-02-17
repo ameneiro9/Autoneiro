@@ -11,6 +11,8 @@ public class Vehicle {
     private Integer id;
     private String brand;
     private String model;
+    private Integer power;
+    private Integer engineCapacity;
     private String licensePlate;
     private Double price;
     private Integer km;

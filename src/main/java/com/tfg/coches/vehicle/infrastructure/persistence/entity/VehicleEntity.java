@@ -29,6 +29,12 @@ public class VehicleEntity {
     @Column(name = "model")
     private String model;
 
+    @Column(name = "power")
+    private Integer power;
+
+    @Column(name = "engine_capacity")
+    private Integer engineCapacity;
+
     @Column(name = "license_plate")
     private String licensePlate;
 
@@ -39,7 +45,7 @@ public class VehicleEntity {
     private Integer km;
 
     @Temporal(TemporalType.DATE)
-    @Column(name = "data_created")
+    @Column(name = "date_created")
     private Date dateCreated;
 
     @Column(name = "color")
@@ -69,6 +75,4 @@ public class VehicleEntity {
     @Enumerated(EnumType.STRING)
     @Column(name = "function")
     private FunctionCar function;
-
-
 }

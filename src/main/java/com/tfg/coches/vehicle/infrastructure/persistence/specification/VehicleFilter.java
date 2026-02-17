@@ -15,6 +15,10 @@ import java.util.List;
 public class VehicleFilter {
     private List<String> brands;
     private List<String> models;
+    private Integer powerMin;
+    private Integer powerMax;
+    private Integer engineCapacityMin;
+    private Integer engineCapacityMax;
     private Double priceMin;
     private Double priceMax;
     private Integer kmMin;

@@ -18,6 +18,10 @@ public interface VehicleUseCase {
 
     Vehicle getByLicensePlate(String licensePlate);
 
+    List<String> findAllBrands();
+
+    List<String> findAllModelsByBrands(List<String> brands);
+
     Vehicle reserve(Integer id);
 
     void delete(Integer id);

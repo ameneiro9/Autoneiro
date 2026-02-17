@@ -42,6 +42,16 @@ public class VehicleService implements VehicleUseCase {
     }
 
     @Override
+    public List<String> findAllBrands() {
+        return vehicleRepository.findAllBrands();
+    }
+
+    @Override
+    public List<String> findAllModelsByBrands(List<String> brands) {
+        return vehicleRepository.findAllModelsByBrands(brands);
+    }
+
+    @Override
     public Vehicle reserve(Integer id) {
         return vehicleRepository.reserve(id);
     }

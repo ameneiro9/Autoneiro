@@ -39,6 +39,18 @@ public class VehicleController {
         return ResponseEntity.ok().body(vehicles);
     }
 
+    //Listar todas las marcas disponibles
+    @GetMapping("/brands")
+    public ResponseEntity<List<String>> findAllBrands() {
+        return ResponseEntity.ok(vehicleService.findAllBrands());
+    }
+
+    //Listar todos los modelos de las marcas elegidas
+    @GetMapping("/models")
+    public ResponseEntity<List<String>> findModelsByBrands(@RequestParam List<String> brands) {
+        return ResponseEntity.ok(vehicleService.findAllModelsByBrands(brands));
+    }
+
     //Obtener vehiculo por id.
     @GetMapping("/search_id/{id}")
     public ResponseEntity<Vehicle> findById(@PathVariable Integer id) {

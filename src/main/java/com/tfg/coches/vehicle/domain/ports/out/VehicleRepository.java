@@ -19,6 +19,10 @@ public interface VehicleRepository {
 
     Vehicle reserve(Integer id);
 
+    List<String> findAllBrands();
+
+    List<String> findAllModelsByBrands(List<String> brands);
+
     List<Vehicle> findAll(VehicleFilter filter);
 
     void deleteById(Integer id);

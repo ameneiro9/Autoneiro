@@ -22,6 +22,22 @@ public class VehicleSpecification {
                 predicates.add(root.get("model").in(filter.getModels()));
             }
 
+            if (filter.getPowerMin() != null) {
+                predicates.add(criteriaBuilder.greaterThanOrEqualTo(root.get("power"), filter.getPowerMin()));
+            }
+
+            if (filter.getPowerMax() != null) {
+                predicates.add(criteriaBuilder.lessThanOrEqualTo(root.get("power"), filter.getPowerMax()));
+            }
+
+            if (filter.getEngineCapacityMin() != null) {
+                predicates.add(criteriaBuilder.greaterThanOrEqualTo(root.get("engineCapacity"), filter.getEngineCapacityMin()));
+            }
+
+            if (filter.getEngineCapacityMax() != null) {
+                predicates.add(criteriaBuilder.lessThanOrEqualTo(root.get("engineCapacity"), filter.getEngineCapacityMax()));
+            }
+
             if (filter.getPriceMin() != null) {
                 predicates.add(criteriaBuilder.greaterThanOrEqualTo(root.get("price"), filter.getPriceMin()));
             }

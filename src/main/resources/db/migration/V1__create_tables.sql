@@ -7,13 +7,15 @@ CREATE TYPE FunctionCar as ENUM ('WORK', 'UTILITY', 'RACING', 'LUXURY');
 
 Create table vehicles
 (
-    id    INTEGER SERIAL PRIMARY KEY,
+    id INTEGER GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
     brand VARCHAR(50) NOT NULL ,
     model VARCHAR(50) NOT NULL ,
+    power INTEGER NOT NULL ,
+    engine_capacity INTEGER NOT NULL ,
     license_plate VARCHAR(7) NOT NULL UNIQUE ,
     price DOUBLE PRECISION NOT NULL,
     km INTEGER NOT NULL ,
-    data_created DATE NOT NULL ,
+    date_created DATE NOT NULL ,
     color VARCHAR(20) NOT NULL ,
     description VARCHAR(100),
     doors SMALLINT NOT NULL ,
@@ -27,7 +29,7 @@ Create table vehicles
 /*Creacion de tabla favoritos.*/
 CREATE table users
 (
-    id INTEGER SERIAL PRIMARY KEY,
+    id INTEGER GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
     username VARCHAR(50) NOT NULL ,
     password VARCHAR(50) NOT NULL ,
     name VARCHAR(50) NOT NULL ,
