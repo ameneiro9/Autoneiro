@@ -11,7 +11,7 @@ import org.springframework.web.bind.annotation.*;
 import java.util.List;
 
 @RestController
-@CrossOrigin(origins = "https://localhost:5173")
+@CrossOrigin(origins = "*")
 @RequestMapping("/vehicles")
 @AllArgsConstructor
 public class VehicleController {
@@ -73,6 +73,4 @@ public class VehicleController {
         vehicleService.delete(id);
         return ResponseEntity.noContent().build();
     }
-
-
 }

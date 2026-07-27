@@ -14,6 +14,10 @@ Backend del proyecto de fin de grado para una plataforma web de vehiculos de seg
 - Maven configurado y probado
 - Docker operativo con contenedor PostgreSQL levantado
 - Conexion a base de datos configurada en "application.properties"
+- Slice User terminado
+- Slice Vehicle terminado
+- Flyway y tablas creadas para un primer arranque
+- Pruebas en swuagger finalizadas correctamente.
 
 ## Requisitos
 
@@ -33,39 +37,7 @@ Backend del proyecto de fin de grado para una plataforma web de vehiculos de seg
 ## Ejecucion del proyecto
 
 1. Levantar el contenedor PostgreSQL "docker compose up"
-2. Ejecutar la aplicacion (RUN) "play"
+2. npm install, npm run dev
+3. Ejecutar la aplicacion (RUN) "play"
    La aplicacion se inciara en: http://localhost:8080
 
-### Proximos pasos:
-
-- Crear slice "User", "Log"
-- Tablas: Vehicle, User, Logs, Favoritos
-- Implementar repositorio JPA
-- Crear enpoints REST
-
-### Estructura:
-
-vehicle
-├─ application
-│ └─ Service.java
-├─ domain
-│ ├─ model
-│ │ ├─ .java
-│ │ ├─ Enum.java
-│ │ ├─
-│ └─ port
-│ ├─ in
-│ │ └─ UseCase.java
-│ └─ out
-│ └─ Repository.java
-└─ infrastructure
-├─ controller
-│ └─ Controller.java
-├─ mapper
-│ └─ Mapper.java
-└─ persistence
-├─ entity
-│ └─ Entity.java
-└─ repository
-├─ JpaRepository.java
-└─ RepositoryImpl.java

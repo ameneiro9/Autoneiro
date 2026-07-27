@@ -45,7 +45,7 @@ public class UserRepositoryImpl implements UserRepository {
             throw new IllegalArgumentException("Email already exists");
         }
         //Asignamos el role
-        user.setRole("user");
+        user.setRole("USER");
         return userMapper.toDomain(userJpaRepository.save(userMapper.toEntity(user)));
     }
 
