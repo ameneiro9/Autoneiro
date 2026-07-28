@@ -1,48 +1,151 @@
-/*Creacion de tabla vehiculos.*/
-
-CREATE TYPE TypeCar as ENUM ('SEDAN', 'HATCHBACK', 'SUV', 'ALL_TERRAIN', 'COUPE', 'VAN');
-CREATE TYPE FuelCar as ENUM ('GASOLINE', 'DIESEL', 'ELECTRIC', 'HYBRID');
-CREATE TYPE TransmissionCar as ENUM ('MANUAL', 'AUTOMATIC');
-CREATE TYPE FunctionCar as ENUM ('WORK', 'UTILITY', 'RACING', 'LUXURY');
-
 Create table vehicles
 (
-    id              INTEGER GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
-    brand           VARCHAR(50)      NOT NULL,
-    model           VARCHAR(50)      NOT NULL,
-    power           INTEGER          NOT NULL,
-    engine_capacity INTEGER          NOT NULL,
-    license_plate   VARCHAR(7)       NOT NULL UNIQUE,
-    price           DOUBLE PRECISION NOT NULL,
-    km              INTEGER          NOT NULL,
-    date_created    DATE             NOT NULL,
-    color           VARCHAR(20)      NOT NULL,
-    description     VARCHAR(100),
-    doors           SMALLINT         NOT NULL,
-    reserved        BOOLEAN DEFAULT FALSE,
-    type            VARCHAR(30)      NOT NULL,
-    fuel            VARCHAR(30)      NOT NULL,
-    transmission    VARCHAR(30)      NOT NULL,
-    function        VARCHAR(30)      NOT NULL
+    id                      integer GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+    model_id                integer          NOT NULL,
+    power                   integer          NOT NULL,
+    engine_capacity         integer          NOT NULL,
+    license_plate           varchar(12)      NOT NULL UNIQUE,
+    price                   double precision NOT NULL,
+    km                      integer          NOT NULL,
+    first_registration_date date             NOT NULL,
+    description             varchar(100),
+    doors                   smallint         NOT NULL,
+    reserved                boolean DEFAULT false,
+    color_id                integer          NOT NULL,
+    type_id                 integer          NOT NULL,
+    fuel_id                 integer          NOT NULL,
+    transmission_id         integer          NOT NULL,
+    function_id             integer          NOT NULL,
+    condition_id            integer          NOT NULL
 );
 
-/*Creacion de tabla favoritos.*/
-CREATE table users
+Create table users
 (
-    id       INTEGER GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
-    username VARCHAR(50) NOT NULL,
-    password VARCHAR(50) NOT NULL,
-    name     VARCHAR(50) NOT NULL,
-    dni      VARCHAR(9)  NOT NULL,
-    phone    INTEGER     NOT NULL,
-    email    VARCHAR(50) NOT NULL,
-    role     VARCHAR(20) NOT NULL
+    id       integer GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+    username varchar(50) NOT NULL,
+    password varchar(50) NOT NULL,
+    name     varchar(50) NOT NULL,
+    dni      varchar(9)  NOT NULL,
+    phone    varchar(15) NOT NULL,
+    email    varchar(50) NOT NULL,
+    role_id  integer     NOT NULL
 );
 
-/*Creacion de tabla favoritos.*/
-CREATE TABLE favourite_vehicles
+Create table brands
 (
-    user_id    INTEGER NOT NULL REFERENCES users (id),
-    vehicle_id INTEGER NOT NULL REFERENCES vehicles (id),
+    id      integer PRIMARY KEY,
+    name    varchar(30) NOT NULL,
+    country varchar(30) NOT NULL
+);
+
+Create table models
+(
+    id       integer PRIMARY KEY,
+    name     varchar(20) NOT NULL,
+    brand_id integer     NOT NULL
+);
+
+Create table colors
+(
+    id   integer PRIMARY KEY,
+    name varchar(30) NOT NULL
+);
+
+Create table fuels
+(
+    id   integer PRIMARY KEY,
+    name varchar(15) NOT NULL
+);
+
+Create table transmissions
+(
+    id   integer PRIMARY KEY,
+    name varchar(15) NOT NULL
+);
+
+Create table types
+(
+    id   integer PRIMARY KEY,
+    name varchar(20) NOT NULL
+);
+
+Create table functions
+(
+    id   integer PRIMARY KEY,
+    name varchar(20) NOT NULL
+);
+
+Create table conditions
+(
+    id   integer PRIMARY KEY,
+    name varchar(15) NOT NULL
+);
+
+Create table favourite_vehicles
+(
+    user_id    integer NOT NULL,
+    vehicle_id integer NOT NULL,
     PRIMARY KEY (user_id, vehicle_id)
 );
+
+Create table roles
+(
+    id   integer               NOT NULL,
+    name character varying(15) NOT NULL,
+    PRIMARY KEY (id)
+);
+
+Alter table models
+    ADD CONSTRAINT fk_model_brand
+        FOREIGN KEY (brand_id)
+            REFERENCES brands (id);
+
+Alter table vehicles
+    ADD CONSTRAINT fk_vehicle_model
+        FOREIGN KEY (model_id)
+            REFERENCES models (id);
+
+Alter table vehicles
+    ADD CONSTRAINT fk_vehicle_color
+        FOREIGN KEY (color_id)
+            REFERENCES colors (id);
+
+Alter table vehicles
+    ADD CONSTRAINT fk_vehicle_fuel
+        FOREIGN KEY (fuel_id)
+            REFERENCES fuels (id);
+
+Alter table vehicles
+    ADD CONSTRAINT fk_vehicle_transmission
+        FOREIGN KEY (transmission_id)
+            REFERENCES transmissions (id);
+
+Alter table vehicles
+    ADD CONSTRAINT fk_vehicle_type
+        FOREIGN KEY (type_id)
+            REFERENCES types (id);
+
+Alter table vehicles
+    ADD CONSTRAINT fk_vehicle_function
+        FOREIGN KEY (function_id)
+            REFERENCES functions (id);
+
+Alter table vehicles
+    ADD CONSTRAINT fk_vehicle_condition
+        FOREIGN KEY (condition_id)
+            REFERENCES conditions (id);
+
+Alter table favourite_vehicles
+    ADD CONSTRAINT fk_fav_user
+        FOREIGN KEY (user_id)
+            REFERENCES users (id);
+
+Alter table favourite_vehicles
+    ADD CONSTRAINT fk_fav_vehicle
+        FOREIGN KEY (vehicle_id)
+            REFERENCES vehicles (id);
+
+Alter table users
+    ADD CONSTRAINT fk_users_role
+        FOREIGN KEY (role_id)
+            REFERENCES roles (id);

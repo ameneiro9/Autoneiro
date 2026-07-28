@@ -15,8 +15,8 @@ public class User {
     private String password;
     private String name;
     private String dni;
-    private Integer phone;
+    private String phone;
     private String email;
-    private String role;
+    private Integer roleId;
     private Set<Vehicle> favouriteVehicles = new HashSet<>();
 }

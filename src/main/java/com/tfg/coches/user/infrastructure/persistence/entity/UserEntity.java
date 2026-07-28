@@ -34,14 +34,12 @@ public class UserEntity {
     private String dni;
 
     @Column(name = "phone")
-    private Integer phone;
+    private String phone;
 
     @Column(name = "email")
     private String email;
 
-    @Column(name = "role")
-    private String role;
-
+    //Claves foraneas
     @ManyToMany
     @JoinTable(
             name = "favourite_vehicles",
@@ -49,4 +47,8 @@ public class UserEntity {
             inverseJoinColumns = @JoinColumn(name = "vehicle_id")
     )
     private Set<VehicleEntity> favouriteVehicles = new HashSet<>();
+
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "role_id", nullable = false)
+    private RoleEntity role;
 }

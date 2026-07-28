@@ -1,16 +1,12 @@
 package com.tfg.coches.vehicle.infrastructure.persistence.entity;
 
-import com.tfg.coches.vehicle.domain.model.FuelCar;
-import com.tfg.coches.vehicle.domain.model.FunctionCar;
-import com.tfg.coches.vehicle.domain.model.TransmissionCar;
-import com.tfg.coches.vehicle.domain.model.TypeCar;
 import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
 
-import java.util.Date;
+import java.time.LocalDate;
 
 @Entity
 @Getter
@@ -22,12 +18,6 @@ public class VehicleEntity {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Integer id;
-
-    @Column(name = "brand")
-    private String brand;
-
-    @Column(name = "model")
-    private String model;
 
     @Column(name = "power")
     private Integer power;
@@ -44,12 +34,8 @@ public class VehicleEntity {
     @Column(name = "km")
     private Integer km;
 
-    @Temporal(TemporalType.DATE)
-    @Column(name = "date_created")
-    private Date dateCreated;
-
-    @Column(name = "color")
-    private String color;
+    @Column(name = "first_registration_date")
+    private LocalDate firstRegistrationDate;
 
     @Column(name = "description")
     private String description;
@@ -60,19 +46,32 @@ public class VehicleEntity {
     @Column(name = "reserved")
     private Boolean reserved;
 
-    @Enumerated(EnumType.STRING)
-    @Column(name = "type")
-    private TypeCar type;
+    //Claves foraneas
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "model_id", nullable = false)
+    private ModelEntity model;
 
-    @Enumerated(EnumType.STRING)
-    @Column(name = "fuel")
-    private FuelCar fuel;
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "color_id", nullable = false)
+    private ColorEntity color;
 
-    @Enumerated(EnumType.STRING)
-    @Column(name = "transmission")
-    private TransmissionCar transmission;
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "type_id", nullable = false)
+    private TypeEntity type;
 
-    @Enumerated(EnumType.STRING)
-    @Column(name = "function")
-    private FunctionCar function;
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "fuel_id", nullable = false)
+    private FuelEntity fuel;
+
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "transmission_id", nullable = false)
+    private TransmissionEntity transmission;
+
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "function_id", nullable = false)
+    private FunctionEntity function;
+
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "condition_id", nullable = false)
+    private ConditionEntity condition;
 }

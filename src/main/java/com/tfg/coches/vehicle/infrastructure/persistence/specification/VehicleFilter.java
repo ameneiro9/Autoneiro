@@ -1,9 +1,5 @@
 package com.tfg.coches.vehicle.infrastructure.persistence.specification;
 
-import com.tfg.coches.vehicle.domain.model.FuelCar;
-import com.tfg.coches.vehicle.domain.model.FunctionCar;
-import com.tfg.coches.vehicle.domain.model.TransmissionCar;
-import com.tfg.coches.vehicle.domain.model.TypeCar;
 import lombok.Getter;
 import lombok.Setter;
 
