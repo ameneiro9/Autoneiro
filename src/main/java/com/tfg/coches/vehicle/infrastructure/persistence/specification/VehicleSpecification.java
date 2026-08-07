@@ -1,96 +1,196 @@
 package com.tfg.coches.vehicle.infrastructure.persistence.specification;
 
 import com.tfg.coches.vehicle.infrastructure.persistence.entity.VehicleEntity;
+import jakarta.persistence.criteria.Predicate;
 import org.springframework.data.jpa.domain.Specification;
 
 import java.util.ArrayList;
 import java.util.List;
 
-import jakarta.persistence.criteria.Predicate;
-
 public class VehicleSpecification {
 
     public static Specification<VehicleEntity> byFilter(VehicleFilter filter) {
+
         return (root, query, criteriaBuilder) -> {
+
             List<Predicate> predicates = new ArrayList<>();
 
-            if (filter.getBrands() != null && !filter.getBrands().isEmpty()) {
-                predicates.add(root.get("brand").in(filter.getBrands()));
+            if (filter.getBrandsIds() != null && !filter.getBrandsIds().isEmpty()) {
+                predicates.add(
+                        root.get("model")
+                                .get("brand")
+                                .get("id")
+                                .in(filter.getBrandsIds())
+                );
             }
 
-            if (filter.getModels() != null && !filter.getModels().isEmpty()) {
-                predicates.add(root.get("model").in(filter.getModels()));
+            if (filter.getModelsIds() != null && !filter.getModelsIds().isEmpty()) {
+                predicates.add(
+                        root.get("model")
+                                .get("id")
+                                .in(filter.getModelsIds())
+                );
             }
 
             if (filter.getPowerMin() != null) {
-                predicates.add(criteriaBuilder.greaterThanOrEqualTo(root.get("power"), filter.getPowerMin()));
+                predicates.add(
+                        criteriaBuilder.greaterThanOrEqualTo(
+                                root.get("power"),
+                                filter.getPowerMin()
+                        )
+                );
             }
 
             if (filter.getPowerMax() != null) {
-                predicates.add(criteriaBuilder.lessThanOrEqualTo(root.get("power"), filter.getPowerMax()));
+                predicates.add(
+                        criteriaBuilder.lessThanOrEqualTo(
+                                root.get("power"),
+                                filter.getPowerMax()
+                        )
+                );
             }
 
             if (filter.getEngineCapacityMin() != null) {
-                predicates.add(criteriaBuilder.greaterThanOrEqualTo(root.get("engineCapacity"), filter.getEngineCapacityMin()));
+                predicates.add(
+                        criteriaBuilder.greaterThanOrEqualTo(
+                                root.get("engineCapacity"),
+                                filter.getEngineCapacityMin()
+                        )
+                );
             }
 
             if (filter.getEngineCapacityMax() != null) {
-                predicates.add(criteriaBuilder.lessThanOrEqualTo(root.get("engineCapacity"), filter.getEngineCapacityMax()));
+                predicates.add(
+                        criteriaBuilder.lessThanOrEqualTo(
+                                root.get("engineCapacity"),
+                                filter.getEngineCapacityMax()
+                        )
+                );
             }
 
             if (filter.getPriceMin() != null) {
-                predicates.add(criteriaBuilder.greaterThanOrEqualTo(root.get("price"), filter.getPriceMin()));
+                predicates.add(
+                        criteriaBuilder.greaterThanOrEqualTo(
+                                root.get("price"),
+                                filter.getPriceMin()
+                        )
+                );
             }
 
             if (filter.getPriceMax() != null) {
-                predicates.add(criteriaBuilder.lessThanOrEqualTo(root.get("price"), filter.getPriceMax()));
+                predicates.add(
+                        criteriaBuilder.lessThanOrEqualTo(
+                                root.get("price"),
+                                filter.getPriceMax()
+                        )
+                );
             }
 
             if (filter.getKmMin() != null) {
-                predicates.add(criteriaBuilder.greaterThanOrEqualTo(root.get("km"), filter.getKmMin()));
+                predicates.add(
+                        criteriaBuilder.greaterThanOrEqualTo(
+                                root.get("km"),
+                                filter.getKmMin()
+                        )
+                );
             }
 
             if (filter.getKmMax() != null) {
-                predicates.add(criteriaBuilder.lessThanOrEqualTo(root.get("km"), filter.getKmMax()));
+                predicates.add(
+                        criteriaBuilder.lessThanOrEqualTo(
+                                root.get("km"),
+                                filter.getKmMax()
+                        )
+                );
             }
 
-            if (filter.getDateCreatedFrom() != null) {
-                predicates.add(criteriaBuilder.greaterThanOrEqualTo(root.get("dateCreated"), filter.getDateCreatedFrom()));
+            if (filter.getFirstRegistrationDateFrom() != null) {
+                predicates.add(
+                        criteriaBuilder.greaterThanOrEqualTo(
+                                root.get("firstRegistrationDate"),
+                                filter.getFirstRegistrationDateFrom()
+                        )
+                );
             }
 
-            if (filter.getDateCreatedTo() != null) {
-                predicates.add(criteriaBuilder.lessThanOrEqualTo(root.get("dateCreated"), filter.getDateCreatedTo()));
+            if (filter.getFirstRegistrationDateTo() != null) {
+                predicates.add(
+                        criteriaBuilder.lessThanOrEqualTo(
+                                root.get("firstRegistrationDate"),
+                                filter.getFirstRegistrationDateTo()
+                        )
+                );
             }
 
-            if (filter.getColors() != null && !filter.getColors().isEmpty()) {
-                predicates.add(root.get("color").in(filter.getColors()));
+            if (filter.getColorIds() != null && !filter.getColorIds().isEmpty()) {
+                predicates.add(
+                        root.get("color")
+                                .get("id")
+                                .in(filter.getColorIds())
+                );
             }
 
             if (filter.getDoors() != null) {
-                predicates.add(criteriaBuilder.equal(root.get("doors"), filter.getDoors()));
+                predicates.add(
+                        criteriaBuilder.equal(
+                                root.get("doors"),
+                                filter.getDoors()
+                        )
+                );
             }
 
             if (filter.getReserved() != null) {
-                predicates.add(criteriaBuilder.equal(root.get("reserved"), filter.getReserved()));
+                predicates.add(
+                        criteriaBuilder.equal(
+                                root.get("reserved"),
+                                filter.getReserved()
+                        )
+                );
             }
 
-            if (filter.getType() != null) {
-                predicates.add(criteriaBuilder.equal(root.get("type"), filter.getType()));
+            if (filter.getTypeIds() != null && !filter.getTypeIds().isEmpty()) {
+                predicates.add(
+                        root.get("type")
+                                .get("id")
+                                .in(filter.getTypeIds())
+                );
             }
 
-            if (filter.getFuel() != null) {
-                predicates.add(criteriaBuilder.equal(root.get("fuel"), filter.getFuel()));
+            if (filter.getFuelIds() != null && !filter.getFuelIds().isEmpty()) {
+                predicates.add(
+                        root.get("fuel")
+                                .get("id")
+                                .in(filter.getFuelIds())
+                );
             }
 
-            if (filter.getTransmission() != null) {
-                predicates.add(criteriaBuilder.equal(root.get("transmission"), filter.getTransmission()));
+            if (filter.getTransmissionIds() != null && !filter.getTransmissionIds().isEmpty()) {
+                predicates.add(
+                        root.get("transmission")
+                                .get("id")
+                                .in(filter.getTransmissionIds())
+                );
             }
 
-            if (filter.getFunction() != null) {
-                predicates.add(criteriaBuilder.equal(root.get("function"), filter.getFunction()));
+            if (filter.getFunctionIds() != null && !filter.getFunctionIds().isEmpty()) {
+                predicates.add(
+                        root.get("function")
+                                .get("id")
+                                .in(filter.getFunctionIds())
+                );
             }
 
-            return criteriaBuilder.and(predicates.toArray(new Predicate[0]));
+            if (filter.getConditionIds() != null && !filter.getConditionIds().isEmpty()) {
+                predicates.add(
+                        root.get("condition")
+                                .get("id")
+                                .in(filter.getConditionIds())
+                );
+            }
+
+            return criteriaBuilder.and(
+                    predicates.toArray(new Predicate[0])
+            );
         };
     }
 }

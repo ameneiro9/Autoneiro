@@ -1,8 +1,9 @@
 package com.tfg.coches.vehicle.domain.ports.in;
 
+import com.tfg.coches.vehicle.application.dto.response.*;
 import com.tfg.coches.vehicle.domain.model.Vehicle;
 import com.tfg.coches.vehicle.infrastructure.persistence.specification.VehicleFilter;
-import com.tfg.coches.vehicle.infrastructure.request.VehicleUpdateRequest;
+import com.tfg.coches.vehicle.application.dto.request.VehicleUpdateRequest;
 
 import java.util.List;
 
@@ -18,9 +19,21 @@ public interface VehicleUseCase {
 
     Vehicle getByLicensePlate(String licensePlate);
 
-    List<String> findAllBrands();
+    List<BrandResponse> findAllBrands();
 
-    List<String> findAllModelsByBrands(List<String> brands);
+    List<ModelResponse> findAllModelsByBrand(Integer brandId);
+
+    List<ColorResponse> findAllColors();
+
+    List<TypeResponse> findAllTypes();
+
+    List<FuelResponse> findAllFuels();
+
+    List<TransmissionResponse> findAllTransmissions();
+
+    List<FunctionResponse> findAllFunctions();
+
+    List<ConditionResponse> findAllConditions();
 
     Vehicle reserve(Integer id);
 

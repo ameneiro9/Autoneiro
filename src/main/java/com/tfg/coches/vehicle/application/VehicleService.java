@@ -1,10 +1,11 @@
 package com.tfg.coches.vehicle.application;
 
+import com.tfg.coches.vehicle.application.dto.response.*;
 import com.tfg.coches.vehicle.domain.model.Vehicle;
 import com.tfg.coches.vehicle.domain.ports.in.VehicleUseCase;
 import com.tfg.coches.vehicle.domain.ports.out.VehicleRepository;
 import com.tfg.coches.vehicle.infrastructure.persistence.specification.VehicleFilter;
-import com.tfg.coches.vehicle.infrastructure.request.VehicleUpdateRequest;
+import com.tfg.coches.vehicle.application.dto.request.VehicleUpdateRequest;
 import lombok.AllArgsConstructor;
 import org.springframework.stereotype.Service;
 
@@ -42,13 +43,43 @@ public class VehicleService implements VehicleUseCase {
     }
 
     @Override
-    public List<String> findAllBrands() {
+    public List<BrandResponse> findAllBrands() {
         return vehicleRepository.findAllBrands();
     }
 
     @Override
-    public List<String> findAllModelsByBrands(List<String> brands) {
-        return vehicleRepository.findAllModelsByBrands(brands);
+    public List<ModelResponse> findAllModelsByBrand(Integer brandId) {
+        return vehicleRepository.findAllModelsByBrand(brandId);
+    }
+
+    @Override
+    public List<ColorResponse> findAllColors() {
+        return vehicleRepository.findAllColors();
+    }
+
+    @Override
+    public List<TypeResponse> findAllTypes() {
+        return vehicleRepository.findAllTypes();
+    }
+
+    @Override
+    public List<FuelResponse> findAllFuels() {
+        return vehicleRepository.findAllFuels();
+    }
+
+    @Override
+    public List<TransmissionResponse> findAllTransmissions() {
+        return vehicleRepository.findAllTransmissions();
+    }
+
+    @Override
+    public List<FunctionResponse> findAllFunctions() {
+        return vehicleRepository.findAllFunctions();
+    }
+
+    @Override
+    public List<ConditionResponse> findAllConditions() {
+        return vehicleRepository.findAllConditions();
     }
 
     @Override

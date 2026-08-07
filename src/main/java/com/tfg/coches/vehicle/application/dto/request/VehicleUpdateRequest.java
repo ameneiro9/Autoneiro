@@ -1,4 +1,4 @@
-package com.tfg.coches.vehicle.infrastructure.request;
+package com.tfg.coches.vehicle.application.dto.request;
 
 import lombok.Getter;
 import lombok.Setter;
@@ -9,6 +9,6 @@ public class VehicleUpdateRequest {
     private Double price;
     private Integer km;
     private Integer doors;
-    private TypeCar type;
+    private Integer typeId;
     private String description;
 }

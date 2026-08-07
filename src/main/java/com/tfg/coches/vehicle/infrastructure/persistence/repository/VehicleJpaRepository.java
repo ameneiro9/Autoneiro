@@ -15,9 +15,4 @@ public interface VehicleJpaRepository extends JpaRepository<VehicleEntity, Integ
 
     Optional<VehicleEntity> findByLicensePlate(String licensePlate);
 
-    @Query("SELECT DISTINCT v.brand FROM VehicleEntity v")
-    List<String> findAllBrands();
-
-    @Query("SELECT DISTINCT v.model FROM VehicleEntity v WHERE v.brand IN :brands")
-    List<String> findAllModelsByBrands(@Param("brands") List<String> brands);
 }

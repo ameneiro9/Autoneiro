@@ -4,6 +4,7 @@ import com.tfg.coches.user.domain.model.User;
 import com.tfg.coches.user.domain.ports.out.UserRepository;
 import com.tfg.coches.user.infrastructure.helper.UserValidator;
 import com.tfg.coches.user.infrastructure.mapper.UserMapper;
+import com.tfg.coches.user.infrastructure.persistence.entity.RoleEntity;
 import com.tfg.coches.user.infrastructure.persistence.entity.UserEntity;
 import com.tfg.coches.user.infrastructure.persistence.repository.UserJpaRepository;
 import com.tfg.coches.user.infrastructure.request.LoginResponse;
@@ -45,8 +46,17 @@ public class UserRepositoryImpl implements UserRepository {
             throw new IllegalArgumentException("Email already exists");
         }
         //Asignamos el role
-        user.setRole("USER");
-        return userMapper.toDomain(userJpaRepository.save(userMapper.toEntity(user)));
+
+        UserEntity userEntity = userMapper.toEntity(user);
+
+        RoleEntity role = new RoleEntity();
+        role.setId(1);
+
+        userEntity.setRole(role);
+
+        UserEntity savedUser = userJpaRepository.save(userEntity);
+
+        return userMapper.toDomain(savedUser);
     }
 
     @Override
@@ -64,7 +74,7 @@ public class UserRepositoryImpl implements UserRepository {
                 .ifPresent(u -> {
                     throw new IllegalArgumentException("Username already exists");
                 });
-        userJpaRepository.findByPhone(request.getPhone())
+        userJpaRepository.findByPhone(String.valueOf(request.getPhone()))
                 .filter(u -> !u.getId().equals(id))
                 .ifPresent(u -> {
                     throw new IllegalArgumentException("Phone already exists");
@@ -76,7 +86,7 @@ public class UserRepositoryImpl implements UserRepository {
                 });
 
         updatedUser.setUsername(request.getUsername());
-        updatedUser.setPhone(request.getPhone());
+        updatedUser.setPhone(String.valueOf(request.getPhone()));
         updatedUser.setEmail(request.getEmail());
         updatedUser.setPassword(request.getPassword());
         updatedUser.setName(request.getName());

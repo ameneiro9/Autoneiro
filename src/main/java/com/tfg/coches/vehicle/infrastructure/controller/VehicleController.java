@@ -1,9 +1,10 @@
 package com.tfg.coches.vehicle.infrastructure.controller;
 
 import com.tfg.coches.vehicle.application.VehicleService;
+import com.tfg.coches.vehicle.application.dto.response.*;
 import com.tfg.coches.vehicle.domain.model.Vehicle;
 import com.tfg.coches.vehicle.infrastructure.persistence.specification.VehicleFilter;
-import com.tfg.coches.vehicle.infrastructure.request.VehicleUpdateRequest;
+import com.tfg.coches.vehicle.application.dto.request.VehicleUpdateRequest;
 import lombok.AllArgsConstructor;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
@@ -41,15 +42,47 @@ public class VehicleController {
 
     //Listar todas las marcas disponibles
     @GetMapping("/brands")
-    public ResponseEntity<List<String>> findAllBrands() {
+    public ResponseEntity<List<BrandResponse>> findAllBrands() {
         return ResponseEntity.ok(vehicleService.findAllBrands());
     }
 
     //Listar todos los modelos de las marcas elegidas
     @GetMapping("/models")
-    public ResponseEntity<List<String>> findModelsByBrands(@RequestParam List<String> brands) {
-        return ResponseEntity.ok(vehicleService.findAllModelsByBrands(brands));
+    public ResponseEntity<List<ModelResponse>> findAllModelsByBrand(@RequestParam Integer brandId) {
+        return ResponseEntity.ok(vehicleService.findAllModelsByBrand(brandId));
     }
+
+    //Listar todos las propiedades del vehiculo elegibles disponibles
+    @GetMapping("/colors")
+    public ResponseEntity<List<ColorResponse>> findAllColorsByBrand() {
+        return ResponseEntity.ok(vehicleService.findAllColors());
+    }
+
+    @GetMapping("/type")
+    public ResponseEntity<List<TypeResponse>> findAllTypes() {
+        return ResponseEntity.ok(vehicleService.findAllTypes());
+    }
+
+    @GetMapping("/fuel")
+    public ResponseEntity<List<FuelResponse>> findAllFuels() {
+        return ResponseEntity.ok(vehicleService.findAllFuels());
+    }
+
+    @GetMapping("/transmission")
+    public ResponseEntity<List<TransmissionResponse>> findAllTransmissions() {
+        return ResponseEntity.ok(vehicleService.findAllTransmissions());
+    }
+
+    @GetMapping("/function")
+    public ResponseEntity<List<FunctionResponse>> findAllFunctions() {
+        return ResponseEntity.ok(vehicleService.findAllFunctions());
+    }
+
+    @GetMapping("/condition")
+    public ResponseEntity<List<ConditionResponse>> findAllConditions() {
+        return ResponseEntity.ok(vehicleService.findAllConditions());
+    }
+
 
     //Obtener vehiculo por id.
     @GetMapping("/search_id/{id}")

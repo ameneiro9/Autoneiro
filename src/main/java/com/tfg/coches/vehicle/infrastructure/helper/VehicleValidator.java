@@ -1,7 +1,7 @@
 package com.tfg.coches.vehicle.infrastructure.helper;
 
 import com.tfg.coches.vehicle.domain.model.Vehicle;
-import com.tfg.coches.vehicle.infrastructure.request.VehicleUpdateRequest;
+import com.tfg.coches.vehicle.application.dto.request.VehicleUpdateRequest;
 
 public class VehicleValidator {
     //Creamos un archivo de validacion para no ensuciar de codigo excesivo en el IMPL
@@ -12,12 +12,8 @@ public class VehicleValidator {
             throw new IllegalArgumentException("Vehicle cannot be null");
         }
 
-        if (vehicle.getBrand() == null || vehicle.getBrand().isBlank()) {
-            throw new IllegalArgumentException("Brand cannot be null or blank");
-        }
-
-        if (vehicle.getModel() == null || vehicle.getModel().isBlank()) {
-            throw new IllegalArgumentException("Model cannot be null or blank");
+        if (vehicle.getModelId() == null) {
+            throw new IllegalArgumentException("ModelId cannot be null");
         }
 
         if (vehicle.getLicensePlate() == null || vehicle.getLicensePlate().isBlank()) {
@@ -36,11 +32,11 @@ public class VehicleValidator {
             throw new IllegalArgumentException("Km cannot be null and not negative");
         }
 
-        if (vehicle.getDateCreated() == null) {
+        if (vehicle.getFirstRegistrationDate() == null) {
             throw new IllegalArgumentException("Date created cannot be null");
         }
 
-        if (vehicle.getColor() == null || vehicle.getColor().isBlank()) {
+        if (vehicle.getColorId() == null) {
             throw new IllegalArgumentException("Color cannot be null or blank");
         }
 
@@ -52,20 +48,24 @@ public class VehicleValidator {
             throw new IllegalArgumentException("Doors cannot be null");
         }
 
-        if (vehicle.getType() == null) {
+        if (vehicle.getTypeId() == null) {
             throw new IllegalArgumentException("Type required");
         }
 
-        if (vehicle.getFuel() == null) {
+        if (vehicle.getFuelId() == null) {
             throw new IllegalArgumentException("Fuel required");
         }
 
-        if (vehicle.getTransmission() == null) {
+        if (vehicle.getTransmissionId() == null) {
             throw new IllegalArgumentException("Transmission required");
         }
 
-        if (vehicle.getFunction() == null) {
+        if (vehicle.getFunctionId() == null) {
             throw new IllegalArgumentException("Function required");
+        }
+
+        if (vehicle.getConditionId() == null) {
+            throw new IllegalArgumentException("Condition required");
         }
     }
 
@@ -83,7 +83,7 @@ public class VehicleValidator {
             throw new IllegalArgumentException("Doors cannot be null and must be at least 1");
         }
 
-        if (request.getType() == null) {
+        if (request.getTypeId() == null) {
             throw new IllegalArgumentException("Type required");
         }
 

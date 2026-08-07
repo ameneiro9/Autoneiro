@@ -1,5 +1,6 @@
 package com.tfg.coches.user.infrastructure.persistence.repository;
 
+import com.tfg.coches.user.infrastructure.persistence.entity.RoleEntity;
 import com.tfg.coches.user.infrastructure.persistence.entity.UserEntity;
 import jakarta.transaction.Transactional;
 import org.apache.catalina.LifecycleState;
@@ -15,7 +16,7 @@ public interface UserJpaRepository extends JpaRepository<UserEntity, Integer> {
 
     Optional<UserEntity> findByUsername(String username);
 
-    Optional<UserEntity> findByPhone(Integer phone);
+    Optional<UserEntity> findByPhone(String phone);
 
     Optional<UserEntity> findByDni(String dni);
 
