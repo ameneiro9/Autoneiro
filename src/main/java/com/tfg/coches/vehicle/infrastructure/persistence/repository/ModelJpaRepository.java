@@ -9,6 +9,6 @@ import java.util.List;
 @Repository
 public interface ModelJpaRepository extends JpaRepository<ModelEntity, Integer> {
 
-    List<ModelEntity> findByBrandId(Integer brandId);
+    List<ModelEntity> findByBrandIdIn(List<Integer> brandIds);
 
 }

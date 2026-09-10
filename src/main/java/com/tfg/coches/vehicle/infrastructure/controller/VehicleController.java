@@ -48,8 +48,8 @@ public class VehicleController {
 
     //Listar todos los modelos de las marcas elegidas
     @GetMapping("/models")
-    public ResponseEntity<List<ModelResponse>> findAllModelsByBrand(@RequestParam Integer brandId) {
-        return ResponseEntity.ok(vehicleService.findAllModelsByBrand(brandId));
+    public ResponseEntity<List<ModelResponse>> findAllModelsByBrand(@RequestParam List<Integer> brandIds) {
+        return ResponseEntity.ok(vehicleService.findAllModelsByBrand(brandIds));
     }
 
     //Listar todos las propiedades del vehiculo elegibles disponibles
@@ -58,27 +58,27 @@ public class VehicleController {
         return ResponseEntity.ok(vehicleService.findAllColors());
     }
 
-    @GetMapping("/type")
+    @GetMapping("/types")
     public ResponseEntity<List<TypeResponse>> findAllTypes() {
         return ResponseEntity.ok(vehicleService.findAllTypes());
     }
 
-    @GetMapping("/fuel")
+    @GetMapping("/fuels")
     public ResponseEntity<List<FuelResponse>> findAllFuels() {
         return ResponseEntity.ok(vehicleService.findAllFuels());
     }
 
-    @GetMapping("/transmission")
+    @GetMapping("/transmissions")
     public ResponseEntity<List<TransmissionResponse>> findAllTransmissions() {
         return ResponseEntity.ok(vehicleService.findAllTransmissions());
     }
 
-    @GetMapping("/function")
+    @GetMapping("/functions")
     public ResponseEntity<List<FunctionResponse>> findAllFunctions() {
         return ResponseEntity.ok(vehicleService.findAllFunctions());
     }
 
-    @GetMapping("/condition")
+    @GetMapping("/conditions")
     public ResponseEntity<List<ConditionResponse>> findAllConditions() {
         return ResponseEntity.ok(vehicleService.findAllConditions());
     }

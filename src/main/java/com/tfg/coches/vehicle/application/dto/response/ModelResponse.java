@@ -13,4 +13,5 @@ import lombok.Setter;
 public class ModelResponse {
     private Integer id;
     private String name;
+    private BrandResponse brand;
 }

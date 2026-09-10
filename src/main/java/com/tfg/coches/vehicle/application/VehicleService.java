@@ -48,8 +48,8 @@ public class VehicleService implements VehicleUseCase {
     }
 
     @Override
-    public List<ModelResponse> findAllModelsByBrand(Integer brandId) {
-        return vehicleRepository.findAllModelsByBrand(brandId);
+    public List<ModelResponse> findAllModelsByBrand(List<Integer> brandIds) {
+        return vehicleRepository.findAllModelsByBrand(brandIds);
     }
 
     @Override

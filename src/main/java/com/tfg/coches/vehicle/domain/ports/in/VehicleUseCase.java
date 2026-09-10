@@ -21,7 +21,7 @@ public interface VehicleUseCase {
 
     List<BrandResponse> findAllBrands();
 
-    List<ModelResponse> findAllModelsByBrand(Integer brandId);
+    List<ModelResponse> findAllModelsByBrand(List<Integer> brandIds);
 
     List<ColorResponse> findAllColors();
 

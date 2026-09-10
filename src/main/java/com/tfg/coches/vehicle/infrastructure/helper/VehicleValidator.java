@@ -12,9 +12,7 @@ public class VehicleValidator {
             throw new IllegalArgumentException("Vehicle cannot be null");
         }
 
-        if (vehicle.getModelId() == null) {
-            throw new IllegalArgumentException("ModelId cannot be null");
-        }
+        if (vehicle.getModel() == null) throw new IllegalArgumentException("Model cannot be null");
 
         if (vehicle.getLicensePlate() == null || vehicle.getLicensePlate().isBlank()) {
             throw new IllegalArgumentException("License Plate cannot be null or blank");

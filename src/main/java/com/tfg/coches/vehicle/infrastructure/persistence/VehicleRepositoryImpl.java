@@ -127,8 +127,8 @@ public class VehicleRepositoryImpl implements VehicleRepository {
     }
 
     @Override
-    public List<ModelResponse> findAllModelsByBrand(Integer brandId) {
-        return modelMapper.toResponseList(modelJpaRepository.findByBrandId(brandId));
+    public List<ModelResponse> findAllModelsByBrand(List<Integer> brandIds) {
+        return modelMapper.toResponseList(modelJpaRepository.findByBrandIdIn(brandIds));
     }
 
     @Override

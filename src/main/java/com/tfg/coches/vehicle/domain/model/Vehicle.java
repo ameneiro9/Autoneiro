@@ -1,5 +1,6 @@
 package com.tfg.coches.vehicle.domain.model;
 
+import com.tfg.coches.vehicle.application.dto.response.ModelResponse;
 import lombok.Getter;
 import lombok.Setter;
 
@@ -9,7 +10,7 @@ import java.time.LocalDate;
 @Setter
 public class Vehicle {
     private Integer id;
-    private Integer modelId;
+    private ModelResponse model;
     private Integer power;
     private Integer engineCapacity;
     private String licensePlate;

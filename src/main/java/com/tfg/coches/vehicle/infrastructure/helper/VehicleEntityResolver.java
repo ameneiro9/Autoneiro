@@ -24,7 +24,7 @@ public class VehicleEntityResolver {
 
 
         vehicleEntity.setModel(
-                modelJpaRepository.findById(vehicle.getModelId())
+                modelJpaRepository.findById(vehicle.getModel().getId())
                         .orElseThrow(() -> new IllegalArgumentException("Model not found"))
         );
 

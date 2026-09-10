@@ -15,20 +15,20 @@ public class VehicleSpecification {
 
             List<Predicate> predicates = new ArrayList<>();
 
-            if (filter.getBrandsIds() != null && !filter.getBrandsIds().isEmpty()) {
+            if (filter.getBrandIds() != null && !filter.getBrandIds().isEmpty()) {
                 predicates.add(
                         root.get("model")
                                 .get("brand")
                                 .get("id")
-                                .in(filter.getBrandsIds())
+                                .in(filter.getBrandIds())
                 );
             }
 
-            if (filter.getModelsIds() != null && !filter.getModelsIds().isEmpty()) {
+            if (filter.getModelIds() != null && !filter.getModelIds().isEmpty()) {
                 predicates.add(
                         root.get("model")
                                 .get("id")
-                                .in(filter.getModelsIds())
+                                .in(filter.getModelIds())
                 );
             }
 

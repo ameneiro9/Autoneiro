@@ -10,8 +10,8 @@ import java.util.List;
 @Getter
 @Setter
 public class VehicleFilter {
-    private List<Integer> brandsIds;
-    private List<Integer> modelsIds;
+    private List<Integer> brandIds;
+    private List<Integer> modelIds;
 
     private Integer powerMin;
     private Integer powerMax;
